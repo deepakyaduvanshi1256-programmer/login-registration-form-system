@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Page</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 50px; }
+        input { display: block; margin: 10px auto; padding: 8px; width: 200px; }
+        button { padding: 8px 15px; }
+        .success { color: green; margin-top: 20px; }
+        .data { margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <h2>Small Registration Page</h2>
+
+    <form action="/register" method="POST">
+        <input type="text" name="StudentName" placeholder="Student Name" required>
+        <input type="text" name="FatherName" placeholder="Father's Name" required>
+        <input type="text" name="MotherName" placeholder="Mother's Name" required>
+        <input type="text" name="Address" placeholder="Address" required>
+        <input type="text" name="City" placeholder="City" required>
+        <input type="text" name="State" placeholder="State" required>
+        <input type="text" name="PinCode" placeholder="Pin Code" required>
+        <input type="text" name="MobileNumber" placeholder="Mobile Number" required>
+        <button type="submit">Register</button><br><br>
+    </form>
+
+    <% if (success) { %>
+        <div class="success">
+            <h3><%= success %></h3>
+        </div>
+
+        <div class="data">
+            <p><strong>Student Name:</strong> <%= userData.StudentName %></p>
+            <p><strong>Father's Name:</strong> <%= userData.FatherName %></p>
+            <p><strong>Mother's Name:</strong> <%= userData.MotherName %></p>
+            <p><strong>Address:</strong> <%= userData.Address %></p>
+            <p><strong>City:</strong> <%= userData.City %></p>
+            <p><strong>State:</strong> <%= userData.State %></p>
+            <p><strong>Pin Code:</strong> <%= userData.PinCode %></p>
+            <p><strong>Mobile Number:</strong> <%= userData.MobileNumber %></p>
+        </div>
+    <% } %>
+    <a href="/home"><button>Go to Home</button></a>
+    <a href="/index"><button>Go to Login</button></a>
+
+</body>
+</html>
